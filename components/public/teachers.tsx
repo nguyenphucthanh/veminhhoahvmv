@@ -9,20 +9,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const homeroomTeacher = {
-  title: "Cô",
-  saintName: "Têrêsa",
-  fullName: "Tô Phương Thảo",
-  role: "Cô chủ nhiệm",
-  photo: "/teresa-to-phuong-thao.jpg",
-};
-
 const teachers = [
   {
     title: "Cô",
     saintName: "Têrêsa",
     fullName: "Tô Phương Thảo",
-    role: "Thư pháp Công giáo",
+    role: "Thư pháp Công giáo, Chủ nhiệm tổ Nghệ Thuật",
     photo: "/teresa-to-phuong-thao.jpg",
   },
   {
@@ -95,9 +87,6 @@ export function Teachers() {
     <MotionConfig reducedMotion="user">
       <section className="flex flex-col gap-8 py-12">
         <h2 className="text-center text-3xl font-semibold">Ban giảng viên</h2>
-        <div className="mx-auto grid w-full max-w-xs">
-          <TeacherCard {...homeroomTeacher} />
-        </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {teachers.map((teacher, index) => (
             <TeacherCard key={teacher.fullName} {...teacher} delay={index * 0.15} />
