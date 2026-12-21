@@ -38,7 +38,7 @@ export function CourseList({
                       width={192}
                       height={128}
                       unoptimized
-                      className="h-48 w-full rounded-lg object-cover sm:h-32 sm:w-48"
+                      className="h-auto w-full shrink-0 self-start rounded-lg sm:w-48"
                     />
                   )}
                   <div className="flex flex-col gap-2">

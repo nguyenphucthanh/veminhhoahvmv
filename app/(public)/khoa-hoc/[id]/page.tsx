@@ -7,7 +7,6 @@ import { fetchQuery } from "convex/nextjs";
 import { ArrowLeftIcon, CalendarDaysIcon, ClockIcon } from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import { RichText } from "@/components/public/rich-text";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDate, weekdayLabel } from "@/lib/course";
@@ -41,16 +40,16 @@ export default async function CoursePage({ params }: Props) {
         </Button>
       </div>
       <h1 className="text-2xl font-semibold md:text-4xl">{course.title}</h1>
+      {/* Natural size and ratio; only scaled down to fit the column. */}
       {course.imageUrl && (
-        <AspectRatio ratio={16 / 9}>
-          <Image
-            src={course.imageUrl}
-            alt={course.title}
-            fill
-            unoptimized
-            className="rounded-xl object-cover"
-          />
-        </AspectRatio>
+        <Image
+          src={course.imageUrl}
+          alt={course.title}
+          width={1600}
+          height={900}
+          unoptimized
+          className="h-auto w-auto max-w-full self-center rounded-xl"
+        />
       )}
       <Card>
         <CardContent className="flex flex-col gap-4">
