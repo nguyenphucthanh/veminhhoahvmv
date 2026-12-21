@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Momo_Trust_Display, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
 import { ClerkProvider } from "@clerk/nextjs";
@@ -11,6 +11,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin", "vietnamese"],
+});
+
+const momoTrustDisplay = Momo_Trust_Display({
+  variable: "--font-momo-trust-display",
+  weight: "400",
   subsets: ["latin", "vietnamese"],
 });
 
@@ -31,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="vi" className={`${geistSans.variable} ${geistMono.variable} ${momoTrustDisplay.variable}`}>
       <body className="antialiased">
         <ClerkProvider dynamic>
           <ConvexClientProvider>{children}</ConvexClientProvider>
