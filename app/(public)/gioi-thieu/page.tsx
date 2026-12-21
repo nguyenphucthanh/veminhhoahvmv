@@ -30,6 +30,15 @@ const courses = [
     title: "Nắm vững nền tảng",
     description:
       "Đi từ những bước căn bản nhất để có thể tự tay phác thảo và tạo hình nên một nhân vật chibi thật đáng yêu, gần gũi.",
+    topics: [
+      "Luyện nét, hình khối đầu",
+      "Khuôn mặt, biểu cảm, kiểu tóc",
+      "Khung xương, tỉ lệ nhân vật",
+      "Trang phục, tư thế",
+      "Phối cảnh 1 điểm tụ",
+      "Tìm hiểu về sắc độ",
+      "Tìm hiểu về màu cơ bản",
+    ],
     image: sketching,
     alt: "Học viên phác thảo bằng bút chì",
   },
@@ -37,6 +46,15 @@ const courses = [
     title: "Tự tin sáng tạo",
     description:
       "Rèn luyện kỹ năng hoàn thiện từ bố cục, màu sắc cho đến khi bạn có thể tự tay vẽ nên một bức tranh minh họa trọn vẹn, mang đậm dấu ấn cá nhân để phục vụ cho các hoạt động mục vụ hay chia sẻ trên mạng xã hội.",
+    topics: [
+      "Kỹ thuật vẽ nhân vật, dáng người nâng cao",
+      "Phối cảnh 2 - 3 điểm tụ",
+      "Khung cảnh",
+      "Góc nhìn",
+      "Bố cục",
+      "Tìm hiểu về ánh sáng và màu sắc",
+      "Các công thức phối màu phổ biến",
+    ],
     image: illustration,
     alt: "Học viên hoàn thiện tranh minh họa Kinh Thánh bằng màu nước",
   },
@@ -114,8 +132,13 @@ export default function AboutPage() {
                   <CardDescription>Khóa {index + 1}</CardDescription>
                   <CardTitle>{course.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="text-base">
-                  {course.description}
+                <CardContent className="flex flex-col gap-4 text-base">
+                  <p>{course.description}</p>
+                  <ul className="flex list-disc flex-col gap-1 pl-4">
+                    {course.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             </li>
