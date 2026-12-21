@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import { api } from "@/convex/_generated/api";
-import type { Doc } from "@/convex/_generated/dataModel";
+import type { Doc, Id } from "@/convex/_generated/dataModel";
 import { DatePicker } from "@/components/admin/courses/date-picker";
+import { ImageField } from "@/components/admin/courses/image-field";
 import { RichTextEditor } from "@/components/admin/courses/rich-text-editor";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,13 +28,22 @@ import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { errorMessage, WEEKDAYS } from "@/lib/course";
 
-export function CourseForm({ course }: { course?: Doc<"courses"> }) {
+export function CourseForm({
+  course,
+}: {
+  course?: Doc<"courses"> & { imageUrl: string | null };
+}) {
   const router = useRouter();
   const create = useMutation(api.courses.create);
   const update = useMutation(api.courses.update);
+  const generateUploadUrl = useMutation(api.courses.generateUploadUrl);
+  const compress = useAction(api.images.compress);
 
   const [title, setTitle] = useState(course?.title ?? "");
   const [details, setDetails] = useState(course?.details ?? "");
+  const [imageId, setImageId] = useState(course?.imageId);
+  // A newly chosen file, uploaded only when the form is saved.
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [startDate, setStartDate] = useState(course?.startDate ?? "");
   const [endDate, setEndDate] = useState(course?.endDate ?? "");
   // `key` keeps each row's inputs attached to it when another row is removed.
@@ -52,22 +62,43 @@ export function CourseForm({ course }: { course?: Doc<"courses"> }) {
     );
   }
 
+  async function uploadImage(file: File) {
+    const response = await fetch(await generateUploadUrl(), {
+      method: "POST",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    if (!response.ok) throw new Error("Upload failed");
+    const { storageId } = (await response.json()) as {
+      storageId: Id<"_storage">;
+    };
+    return await compress({ storageId });
+  }
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
     setPending(true);
-    const values = {
-      title,
-      details,
-      startDate,
-      endDate,
-      timetable: slots.map(({ weekday, startTime, endTime }) => ({
-        weekday,
-        startTime,
-        endTime,
-      })),
-    };
     try {
+      let savedImageId = imageId;
+      if (imageFile) {
+        savedImageId = await uploadImage(imageFile);
+        // Kept so that retrying after a failed save does not upload again.
+        setImageId(savedImageId);
+        setImageFile(null);
+      }
+      const values = {
+        title,
+        details,
+        imageId: savedImageId,
+        startDate,
+        endDate,
+        timetable: slots.map(({ weekday, startTime, endTime }) => ({
+          weekday,
+          startTime,
+          endTime,
+        })),
+      };
       if (course) await update({ id: course._id, ...values });
       else await create(values);
       toast.add({ title: "Đã lưu khóa học", type: "success" });
@@ -92,6 +123,20 @@ export function CourseForm({ course }: { course?: Doc<"courses"> }) {
             onChange={(event) => setTitle(event.target.value)}
             maxLength={200}
             required
+          />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="featured-image">Ảnh đại diện</FieldLabel>
+          <ImageField
+            id="featured-image"
+            url={course?.imageUrl ?? null}
+            hasImage={imageId !== undefined}
+            file={imageFile}
+            onSelect={setImageFile}
+            onRemove={() => {
+              setImageFile(null);
+              setImageId(undefined);
+            }}
           />
         </Field>
         <Field>

@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenIcon, CommandIcon, LayoutDashboardIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  CommandIcon,
+  HouseIcon,
+  LayoutDashboardIcon,
+} from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -12,6 +17,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
 
 const navItems = [
@@ -35,6 +41,22 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  tooltip="Trang chủ"
+                  render={<Link href="/" />}
+                >
+                  <HouseIcon />
+                  <span>Trang chủ</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarSeparator />
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>

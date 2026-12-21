@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { links, location, zalo } from "@/components/public/contact-info";
 import { navItems, siteName, siteSlogan } from "@/components/public/nav";
+import { Separator } from "@/components/ui/separator";
 
 export function SiteFooter() {
   return (
@@ -8,6 +10,13 @@ export function SiteFooter() {
     <footer className="dark bg-background text-foreground">
       <div className="mx-auto grid w-full max-w-360 gap-8 px-4 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-5">
         <div className="flex flex-col gap-1 lg:col-span-2">
+          <Image
+            src="/icon.png"
+            alt=""
+            width={64}
+            height={64}
+            className="rounded-md"
+          />
           <Link href="/" className="self-start text-xl font-semibold">
             {siteName}
           </Link>
@@ -27,20 +36,31 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <ul className="flex flex-col gap-2">
-          {links.map((link) => (
-            <li key={link.url}>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground"
-              >
-                {link.title}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-2">
+            {links.map((link) => (
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  {link.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Separator />
+          <a
+            href="https://thuphapconggiao.site/"
+            target="_blank"
+            rel="noreferrer"
+            className="self-start text-sm text-muted-foreground hover:text-foreground"
+          >
+            Lớp Thư Pháp Công Giáo
+          </a>
+        </div>
         <address className="flex flex-col gap-4 text-sm not-italic text-muted-foreground">
           <div className="flex flex-col gap-1">
             <p className="text-foreground">{location.name}</p>

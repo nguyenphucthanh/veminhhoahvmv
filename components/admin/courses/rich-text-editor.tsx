@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import {
   BoldIcon,
   Heading2Icon,
@@ -21,10 +20,9 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Toggle } from "@/components/ui/toggle";
+import { richTextClass, richTextExtensions } from "@/lib/rich-text";
 
-// Tailwind resets heading, list and link styles, so restore them here.
-const contentClass =
-  "flex min-h-48 flex-col gap-2 rounded-lg border border-input px-2 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-base [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6";
+const contentClass = `${richTextClass} min-h-48 rounded-lg border border-input px-2 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`;
 
 export function RichTextEditor({
   label,
@@ -39,14 +37,7 @@ export function RichTextEditor({
   const [url, setUrl] = useState("");
 
   const editor = useEditor({
-    extensions: [
-      StarterKit.configure({
-        heading: { levels: [2, 3] },
-        code: false,
-        codeBlock: false,
-        link: { openOnClick: false, defaultProtocol: "https" },
-      }),
-    ],
+    extensions: richTextExtensions,
     content: value ? JSON.parse(value) : "",
     immediatelyRender: false,
     editorProps: {

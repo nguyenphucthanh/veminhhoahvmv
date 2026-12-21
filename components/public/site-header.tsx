@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
@@ -27,7 +28,11 @@ export function SiteHeader() {
   return (
     <header className="border-b">
       <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-4 px-4 py-4 md:px-6">
-        <Link href="/" className="text-base font-semibold">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-base font-semibold"
+        >
+          <Image src="/icon.png" alt="" width={32} height={32} />
           {siteName}
         </Link>
 

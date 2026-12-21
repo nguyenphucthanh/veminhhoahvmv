@@ -33,11 +33,11 @@ export function Hero() {
             Với một cây bút&nbsp;chì, bạn đã có thể bắt&nbsp;đầu vẽ
           </motion.h1>
           <motion.p variants={item} className="text-base text-muted-foreground">
-            Cùng Lớp Minh Họa HVMV đi từ những nét chì đầu tiên.
+            Cùng Lớp Vẽ Minh Họa HVMV đi từ những nét chì đầu tiên.
           </motion.p>
           <motion.div
             variants={item}
-            className="flex flex-wrap justify-center gap-4"
+            className="flex flex-wrap justify-center gap-4 md:justify-start"
           >
             <Link href="/khoa-hoc" className={buttonVariants({ size: "lg" })}>
               Xem khóa học
@@ -52,9 +52,9 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-2xl">
+        <div className="relative mx-auto aspect-square w-full max-w-2xl md:order-first">
           <motion.div
-            initial={{ opacity: 0, x: 48 }}
+            initial={{ opacity: 0, x: -48 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="absolute inset-0"

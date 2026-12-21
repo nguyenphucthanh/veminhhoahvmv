@@ -1,8 +1,156 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/public/placeholder-page";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/metadata";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import goodShepherd from "@/public/banner-01.png";
+import pencil from "@/public/banner-02.png";
+import classroom from "@/public/class-activities/class-activities-12.jpeg";
+import sketching from "@/public/class-activities/class-activities-10.jpeg";
+import illustration from "@/public/class-activities/class-activities-15.jpeg";
 
-export const metadata: Metadata = { title: "Giới thiệu" };
+export const metadata: Metadata = {
+  title: "Giới thiệu",
+  ...pageMetadata(
+    "/gioi-thieu",
+    "Vẽ để kể chuyện, vẽ để loan báo Tin Mừng. Học vẽ minh họa từ căn bản tại Lớp Vẽ Minh Họa HVMV, từ nhân vật chibi đến bức tranh trọn vẹn.",
+  ),
+};
+
+const courses = [
+  {
+    title: "Nắm vững nền tảng",
+    description:
+      "Đi từ những bước căn bản nhất để có thể tự tay phác thảo và tạo hình nên một nhân vật chibi thật đáng yêu, gần gũi.",
+    image: sketching,
+    alt: "Học viên phác thảo bằng bút chì",
+  },
+  {
+    title: "Tự tin sáng tạo",
+    description:
+      "Rèn luyện kỹ năng hoàn thiện từ bố cục, màu sắc cho đến khi bạn có thể tự tay vẽ nên một bức tranh minh họa trọn vẹn, mang đậm dấu ấn cá nhân để phục vụ cho các hoạt động mục vụ hay chia sẻ trên mạng xã hội.",
+    image: illustration,
+    alt: "Học viên hoàn thiện tranh minh họa Kinh Thánh bằng màu nước",
+  },
+];
 
 export default function AboutPage() {
-  return <PlaceholderPage title="Giới thiệu" />;
+  return (
+    <div className="flex flex-col gap-12">
+      <section className="grid items-center gap-8 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <h1 className="text-2xl font-semibold text-balance">
+            Vẽ để kể chuyện, vẽ để loan báo Tin Mừng
+          </h1>
+          <p className="text-base">
+            Bạn có bao giờ ấp ủ mong muốn tự tay vẽ nên những bức tranh của
+            riêng mình, nhưng lại loay hoay mãi vì chưa biết bắt đầu từ đâu?
+          </p>
+          <p className="text-base">
+            Hay bạn từng ngập ngừng bỏ qua ý định ấy vì nghĩ rằng: “Phải có
+            năng khiếu bẩm sinh thì mới có thể vẽ đẹp được”?
+          </p>
+        </div>
+        <Image
+          src={pencil}
+          alt="Hình minh họa nhân vật cầm cây bút chì lớn và vẫy tay chào"
+          preload
+          sizes="(min-width: 768px) 448px, 100vw"
+          className="mx-auto h-auto w-full max-w-md"
+        />
+      </section>
+
+      <section className="grid items-center gap-8 md:grid-cols-2">
+        <Image
+          src={classroom}
+          alt="Các học viên cùng vẽ trong lớp"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="h-auto w-full rounded-lg"
+        />
+        <div className="flex flex-col gap-4">
+          <h2 className="text-xl font-semibold text-balance">
+            Hội họa không phải là “đặc quyền” của riêng ai
+          </h2>
+          <p className="text-base">
+            Nếu bạn có một trái tim yêu cái đẹp và khao khát dùng nét vẽ để sẻ
+            chia niềm vui, để kể những câu chuyện ý nghĩa và góp phần loan báo
+            Tin Mừng, thì bạn hoàn toàn có thể bắt đầu ngay từ hôm nay.
+          </p>
+          <p className="text-base font-semibold">
+            Đó chính là lý do Lớp vẽ minh họa tại Học Viện Mục Vụ ra đời!
+          </p>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-8">
+        <div className="mx-auto flex max-w-2xl flex-col gap-4 text-center">
+          <h2 className="text-xl font-semibold">Lộ trình gồm 2 khóa học</h2>
+          <p className="text-base text-muted-foreground">
+            Chúng tôi ở đây để đồng hành cùng bạn, biến những nét vẽ nguệch
+            ngoạc ban đầu thành những tác phẩm tràn đầy sức sống. Với một lộ
+            trình học tập nhẹ nhàng và bài bản, bạn sẽ được hướng dẫn từng bước
+            một.
+          </p>
+        </div>
+        <ol className="grid gap-4 md:grid-cols-2">
+          {courses.map((course, index) => (
+            <li key={course.title} className="grid">
+              <Card className="pt-0">
+                <Image
+                  src={course.image}
+                  alt={course.alt}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <CardHeader>
+                  <CardDescription>Khóa {index + 1}</CardDescription>
+                  <CardTitle>{course.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-base">
+                  {course.description}
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+        <Image
+          src={goodShepherd}
+          alt="Chúa Giêsu Mục Tử nhân lành ẵm chiên con giữa đàn chiên"
+          sizes="(min-width: 384px) 384px, 100vw"
+          className="h-auto w-full max-w-sm"
+        />
+        <h2 className="text-xl font-semibold text-balance">
+          Bạn không cần phải vẽ đẹp mới đến lớp
+        </h2>
+        <p className="text-base">
+          Chỉ cần mang theo sự yêu thích và một chút kiên nhẫn. Hãy để chúng
+          mình đồng hành cùng bạn trên hành trình khám phá khả năng sáng tạo và
+          dùng nghệ thuật để lan tỏa những giá trị tốt đẹp nhé!
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link href="/khoa-hoc" className={buttonVariants({ size: "lg" })}>
+            Xem khóa học
+            <ArrowRightIcon data-icon="inline-end" />
+          </Link>
+          <Link
+            href="/lien-he"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            Liên hệ
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
 }

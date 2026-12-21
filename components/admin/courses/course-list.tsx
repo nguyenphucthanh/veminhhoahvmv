@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -137,6 +138,9 @@ export function CourseList() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>
+                    <span className="sr-only">Ảnh đại diện</span>
+                  </TableHead>
                   <TableHead>Tên khóa học</TableHead>
                   <TableHead>Bắt đầu</TableHead>
                   <TableHead>Kết thúc</TableHead>
@@ -149,6 +153,18 @@ export function CourseList() {
               <TableBody>
                 {rows.map((course) => (
                   <TableRow key={course._id}>
+                    <TableCell>
+                      {course.imageUrl && (
+                        <Image
+                          src={course.imageUrl}
+                          alt=""
+                          width={48}
+                          height={48}
+                          unoptimized
+                          className="size-12 rounded-md object-cover"
+                        />
+                      )}
+                    </TableCell>
                     <TableCell>
                       <Button
                         variant="link"
