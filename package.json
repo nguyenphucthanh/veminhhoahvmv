@@ -1,0 +1,53 @@
+{
+  "name": "lopminhhoahvmv",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "convex dev --start 'next dev'",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@clerk/clerk-react": "^5.61.3",
+    "@clerk/nextjs": "^6.39.10",
+    "@shadcn/react": "^0.3.1",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
+    "convex": "^1.52.0",
+    "date-fns": "^4.4.0",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "react-resizable-panels": "^4.27.6",
+    "recharts": "^3.8.0",
+    "shadcn": "^4.24.1",
+    "shiki": "^4.7.0",
+    "tw-animate-css": "^1.5.0",
+    "yet-another-react-lightbox": "^3.33.2"
+  },
+  "devDependencies": {
+    "@convex-dev/eslint-plugin": "^5.0.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}
