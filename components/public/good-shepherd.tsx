@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { MotionConfig, motion } from "motion/react";
-import banner from "@/public/banner-01.png";
 
 export function GoodShepherd() {
   return (
@@ -16,7 +15,9 @@ export function GoodShepherd() {
           className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center"
         >
           <Image
-            src={banner}
+            src="/banner-01.png"
+            width={640}
+            height={640}
             alt="Chúa Giêsu Mục Tử nhân lành ẵm chiên con giữa đàn chiên"
             sizes="(min-width: 448px) 448px, 100vw"
             className="h-auto w-full max-w-md"

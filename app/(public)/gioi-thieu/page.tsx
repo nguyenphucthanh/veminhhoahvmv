@@ -11,11 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import goodShepherd from "@/public/banner-01.png";
-import pencil from "@/public/banner-02.png";
-import classroom from "@/public/class-activities/class-activities-12.jpeg";
-import sketching from "@/public/class-activities/class-activities-10.jpeg";
-import illustration from "@/public/class-activities/class-activities-15.jpeg";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
@@ -39,7 +34,7 @@ const courses = [
       "Tìm hiểu về sắc độ",
       "Tìm hiểu về màu cơ bản",
     ],
-    image: sketching,
+    image: "/class-activities/class-activities-10.jpeg",
     alt: "Học viên phác thảo bằng bút chì",
   },
   {
@@ -55,7 +50,7 @@ const courses = [
       "Tìm hiểu về ánh sáng và màu sắc",
       "Các công thức phối màu phổ biến",
     ],
-    image: illustration,
+    image: "/class-activities/class-activities-15.jpeg",
     alt: "Học viên hoàn thiện tranh minh họa Kinh Thánh bằng màu nước",
   },
 ];
@@ -78,7 +73,9 @@ export default function AboutPage() {
           </p>
         </div>
         <Image
-          src={pencil}
+          src="/banner-02.png"
+          width={1280}
+          height={1280}
           alt="Hình minh họa nhân vật cầm cây bút chì lớn và vẫy tay chào"
           preload
           sizes="(min-width: 768px) 448px, 100vw"
@@ -88,7 +85,9 @@ export default function AboutPage() {
 
       <section className="grid items-center gap-8 md:grid-cols-2">
         <Image
-          src={classroom}
+          src="/class-activities/class-activities-12.jpeg"
+          width={1280}
+          height={720}
           alt="Các học viên cùng vẽ trong lớp"
           sizes="(min-width: 768px) 50vw, 100vw"
           className="h-auto w-full rounded-lg"
@@ -124,6 +123,8 @@ export default function AboutPage() {
               <Card className="pt-0">
                 <Image
                   src={course.image}
+                  width={1280}
+                  height={720}
                   alt={course.alt}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="h-auto w-full"
@@ -148,7 +149,9 @@ export default function AboutPage() {
 
       <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
         <Image
-          src={goodShepherd}
+          src="/banner-01.png"
+          width={640}
+          height={640}
           alt="Chúa Giêsu Mục Tử nhân lành ẵm chiên con giữa đàn chiên"
           sizes="(min-width: 384px) 384px, 100vw"
           className="h-auto w-full max-w-sm"

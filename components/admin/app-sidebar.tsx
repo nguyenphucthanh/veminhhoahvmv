@@ -6,6 +6,7 @@ import {
   BookOpenIcon,
   CommandIcon,
   HouseIcon,
+  ImagesIcon,
   LayoutDashboardIcon,
 } from "lucide-react";
 import {
@@ -23,6 +24,7 @@ import {
 const navItems = [
   { title: "Tổng quan", url: "/admin", icon: LayoutDashboardIcon },
   { title: "Khóa học", url: "/admin/khoa-hoc", icon: BookOpenIcon },
+  { title: "Tác phẩm", url: "/admin/tac-pham", icon: ImagesIcon },
 ];
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {

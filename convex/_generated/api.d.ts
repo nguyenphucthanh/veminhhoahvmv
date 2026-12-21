@@ -13,7 +13,9 @@ import type * as courses from "../courses.js";
 import type * as images from "../images.js";
 import type * as model_admin from "../model/admin.js";
 import type * as model_courses from "../model/courses.js";
+import type * as model_works from "../model/works.js";
 import type * as myFunctions from "../myFunctions.js";
+import type * as works from "../works.js";
 
 import type {
   ApiFromModules,
@@ -27,7 +29,9 @@ declare const fullApi: ApiFromModules<{
   images: typeof images;
   "model/admin": typeof model_admin;
   "model/courses": typeof model_courses;
+  "model/works": typeof model_works;
   myFunctions: typeof myFunctions;
+  works: typeof works;
 }>;
 
 /**

@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Lightbox, { type SlotStyles } from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
+import { ImageLightbox } from "@/components/shared/image-lightbox";
 import { cn } from "@/lib/utils";
 
 export type GalleryImage = {
@@ -19,17 +18,6 @@ const tileSpans: Record<number, string> = {
   7: "row-span-2",
   10: "row-span-2",
   13: "col-span-2 row-span-2",
-};
-
-// Replace the library's black theme with our color tokens.
-const lightboxStyles: SlotStyles = {
-  root: {
-    "--yarl__color_backdrop": "var(--background)",
-    "--yarl__color_button": "var(--muted-foreground)",
-    "--yarl__color_button_active": "var(--foreground)",
-    "--yarl__color_button_disabled": "var(--border)",
-    "--yarl__button_filter": "none",
-  },
 };
 
 export function ImageGallery({ images }: { images: GalleryImage[] }) {
@@ -57,22 +45,10 @@ export function ImageGallery({ images }: { images: GalleryImage[] }) {
           </li>
         ))}
       </ul>
-      <Lightbox
-        open={index >= 0}
+      <ImageLightbox
+        images={images}
         index={index}
-        close={() => setIndex(-1)}
-        slides={images}
-        styles={lightboxStyles}
-        labels={{
-          Previous: "Ảnh trước",
-          Next: "Ảnh sau",
-          Close: "Đóng",
-          Slide: "ảnh",
-          Carousel: "trình chiếu",
-          Lightbox: "Xem ảnh",
-          "Photo gallery": "Thư viện ảnh",
-          "{index} of {total}": "{index} trên {total}",
-        }}
+        onClose={() => setIndex(-1)}
       />
     </>
   );

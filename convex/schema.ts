@@ -20,6 +20,22 @@ export const courseFields = {
   ),
 };
 
+export const workFields = {
+  title: v.string(),
+  authorName: v.string(),
+  // In display order; the first one is the cover.
+  images: v.array(
+    v.object({
+      // Both compressed to WebP by `images.compressWork`.
+      imageId: v.id("_storage"),
+      thumbnailId: v.id("_storage"),
+      // Size of the full image, needed to lay out the masonry grid.
+      width: v.number(),
+      height: v.number(),
+    }),
+  ),
+};
+
 export default defineSchema({
   numbers: defineTable({
     value: v.number(),
@@ -27,4 +43,5 @@ export default defineSchema({
   courses: defineTable(courseFields)
     .index("by_imageId", ["imageId"])
     .index("by_endDate", ["endDate"]),
+  works: defineTable(workFields),
 });

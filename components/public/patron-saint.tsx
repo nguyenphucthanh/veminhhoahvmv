@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { MotionConfig, motion } from "motion/react";
-import saintLuke from "@/public/saint-luke.jpg";
 
 export function PatronSaint() {
   return (
@@ -16,7 +15,9 @@ export function PatronSaint() {
           className="mx-auto w-full max-w-2xl"
         >
           <Image
-            src={saintLuke}
+            src="/saint-luke.jpg"
+            width={1000}
+            height={1088}
             alt="Tranh Thánh Luca đang vẽ chân dung Đức Mẹ bồng Chúa Hài Đồng"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="h-auto w-full rounded-3xl shadow-lg"
