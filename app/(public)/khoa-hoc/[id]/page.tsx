@@ -4,10 +4,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { fetchQuery } from "convex/nextjs";
-import { ArrowLeftIcon, CalendarDaysIcon, ClockIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CalendarDaysIcon,
+  ClockIcon,
+  ExternalLinkIcon,
+} from "lucide-react";
 import { api } from "@/convex/_generated/api";
+import { links } from "@/components/public/contact-info";
 import { RichText } from "@/components/public/rich-text";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDate, weekdayLabel } from "@/lib/course";
 
@@ -81,6 +87,15 @@ export default async function CoursePage({ params }: Props) {
         </CardContent>
       </Card>
       <RichText value={course.details} />
+      <a
+        href={links[0].url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonVariants({ size: "lg", className: "w-full" })}
+      >
+        {links[0].title}
+        <ExternalLinkIcon data-icon="inline-end" />
+      </a>
     </article>
   );
 }
