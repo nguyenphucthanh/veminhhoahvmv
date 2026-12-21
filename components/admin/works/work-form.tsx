@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { useAction, useMutation } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { StarIcon, Trash2Icon } from "lucide-react";
@@ -217,23 +217,32 @@ export function WorkForm({ work }: { work?: Work }) {
 
 function Preview({ item, alt }: { item: Item; alt: string }) {
   const file = "file" in item ? item.file : null;
-  const localUrl = useMemo(
-    () => (file ? URL.createObjectURL(file) : null),
+  // The URL lives exactly as long as the element. Creating it during render and
+  // revoking it in an effect breaks in Strict Mode, which re-runs effects.
+  const showFile = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (!img || !file) return;
+      const url = URL.createObjectURL(file);
+      img.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
     [file],
   );
-  useEffect(
-    () => () => {
-      if (localUrl) URL.revokeObjectURL(localUrl);
-    },
-    [localUrl],
-  );
-  const src = localUrl ?? ("url" in item ? item.url : null);
 
   return (
     <AspectRatio ratio={1}>
-      {src && (
+      {file && (
+        // A local file has nothing for next/image to optimize.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={showFile}
+          alt={alt}
+          className="size-full rounded-lg object-cover"
+        />
+      )}
+      {"url" in item && item.url && (
         <Image
-          src={src}
+          src={item.url}
           alt={alt}
           fill
           unoptimized
