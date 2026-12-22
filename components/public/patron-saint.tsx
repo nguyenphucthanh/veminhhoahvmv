@@ -13,17 +13,21 @@ import {
 const SRC = "/saint-luke.jpg";
 const IMAGE_W = 1000;
 const IMAGE_H = 1088;
-const COLUMNS = 64;
-const ROWS = Math.round((COLUMNS * IMAGE_H) / IMAGE_W);
+const SPARKS = 700;
+// Progress units: last spark lands at 1.0, its bloom finishes at END.
+const LAND = 0.4;
+const BLOOM = 0.35;
+const END = 1 + BLOOM;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * Gold specks drift in the air, then gather into a pixel mosaic of the
- * painting and dissolve into the real image. Inspired by motion.dev's
- * three-tsl example, done in Canvas 2D so no three.js is needed.
+ * Gold specks drift in the air, then land on the painting; each one blooms
+ * a soft circle of the real image until the blooms cover it. Inspired by
+ * motion.dev's three-tsl example, done in Canvas 2D so no three.js is needed.
  */
 function SparkleImage() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -45,53 +49,86 @@ function SparkleImage() {
     img.decode().then(() => {
       if (cancelled) return;
 
-      // One pixel per cell: let the browser average the photo down to the grid.
-      const sampler = document.createElement("canvas");
-      sampler.width = COLUMNS;
-      sampler.height = ROWS;
-      const sctx = sampler.getContext("2d", { willReadFrequently: true })!;
-      sctx.drawImage(img, 0, 0, COLUMNS, ROWS);
-      const pixels = sctx.getImageData(0, 0, COLUMNS, ROWS).data;
-
       const dpr = Math.min(window.devicePixelRatio, 2);
       const area = canvas.getBoundingClientRect();
       const target = box.getBoundingClientRect();
-      canvas.width = area.width * dpr;
-      canvas.height = area.height * dpr;
-      ctx.scale(dpr, dpr);
+      const offsetX = target.left - area.left;
+      const offsetY = target.top - area.top;
+
+      const sized = (c: HTMLCanvasElement) => {
+        c.width = area.width * dpr;
+        c.height = area.height * dpr;
+        const context = c.getContext("2d")!;
+        context.scale(dpr, dpr);
+        return context;
+      };
+      sized(canvas);
+      const mask = document.createElement("canvas");
+      const mctx = sized(mask);
+
+      // Soft dot stamped into the mask; only its alpha matters.
+      const dot = document.createElement("canvas");
+      dot.width = dot.height = 64;
+      const dctx = dot.getContext("2d")!;
+      const glow = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      glow.addColorStop(0.4, "#000");
+      glow.addColorStop(1, "transparent");
+      dctx.fillStyle = glow;
+      dctx.fillRect(0, 0, 64, 64);
 
       const styles = getComputedStyle(canvas);
       const golds = [
         styles.getPropertyValue("--chart-1"),
         styles.getPropertyValue("--chart-2"),
       ];
-      const cell = target.width / COLUMNS;
-      const offsetX = target.left - area.left;
-      const offsetY = target.top - area.top;
+      // Bloom radius ≈ 2.5× average spacing so neighbours overlap with no gaps.
+      const radius = 2.5 * Math.sqrt((target.width * target.height) / SPARKS);
 
-      const particles = Array.from({ length: COLUMNS * ROWS }, (_, i) => {
-        const col = i % COLUMNS;
-        const row = Math.floor(i / COLUMNS);
-        const p = i * 4;
+      const sparks = Array.from({ length: SPARKS }, (_, i) => {
+        const v = Math.random();
         return {
           fromX: Math.random() * area.width,
           fromY: Math.random() * area.height,
-          toX: offsetX + col * cell,
-          toY: offsetY + row * cell,
+          toX: offsetX + Math.random() * target.width,
+          toY: offsetY + v * target.height,
           // Top of the painting forms first, with some randomness.
-          delay: (row / ROWS) * 0.35 + Math.random() * 0.25,
+          delay: v * 0.35 + Math.random() * 0.25,
           phase: Math.random() * Math.PI * 2,
           speed: 2 + Math.random() * 4,
           gold: golds[i % 2],
-          colour: `rgb(${pixels[p]} ${pixels[p + 1]} ${pixels[p + 2]})`,
         };
       });
 
       const draw = (progress: number) => {
         const t = performance.now() / 1000;
+
+        // 1. Mask: a soft bloom around every landed spark.
+        mctx.clearRect(0, 0, area.width, area.height);
+        // Fill any leftover gaps at the very end.
+        mctx.globalAlpha = clamp01((progress - 1.2) / (END - 1.2));
+        mctx.fillRect(offsetX, offsetY, target.width, target.height);
+        mctx.globalAlpha = 1;
+        for (const s of sparks) {
+          const bloom = easeOut(clamp01((progress - s.delay - LAND) / BLOOM));
+          if (bloom === 0) continue;
+          const r = radius * bloom;
+          mctx.drawImage(dot, s.toX - r, s.toY - r, r * 2, r * 2);
+        }
+
+        // 2. Real painting, kept only where the mask is.
         ctx.clearRect(0, 0, area.width, area.height);
-        for (const s of particles) {
-          const k = easeInOut(clamp01((progress - s.delay) / 0.4));
+        ctx.globalAlpha = 1;
+        ctx.drawImage(img, offsetX, offsetY, target.width, target.height);
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(mask, 0, 0, area.width, area.height);
+        ctx.globalCompositeOperation = "source-over";
+
+        // 3. Gold specks on top, fading as their bloom opens.
+        for (const s of sparks) {
+          const local = progress - s.delay;
+          const k = easeInOut(clamp01(local / LAND));
+          const bloom = clamp01((local - LAND) / BLOOM);
+          if (bloom === 1) continue;
           const drift = (1 - k) * 12;
           const x =
             s.fromX + (s.toX - s.fromX) * k + Math.sin(t + s.phase) * drift;
@@ -99,21 +136,15 @@ function SparkleImage() {
             s.fromY +
             (s.toY - s.fromY) * k +
             Math.cos(t * 0.8 + s.phase) * drift;
-          const size = 1.5 + (cell + 0.5 - 1.5) * k;
           const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(t * s.speed + s.phase));
-
-          ctx.globalAlpha = (1 - k) * twinkle;
+          ctx.globalAlpha = twinkle * (1 - bloom);
           ctx.fillStyle = s.gold;
-          ctx.fillRect(x, y, size, size);
-          ctx.globalAlpha = k;
-          ctx.fillStyle = s.colour;
-          ctx.fillRect(x, y, size, size);
+          ctx.fillRect(x - 1, y - 1, 2, 2);
         }
       };
 
-      // ponytail: ~4.5k fillRect pairs per frame, fine on Canvas 2D; WebGL if COLUMNS grows a lot.
-      const controls = animate(0, 1, {
-        duration: 3.2,
+      const controls = animate(0, END, {
+        duration: 4,
         ease: "linear",
         onUpdate: draw,
         onComplete: () => setFormed(true),
@@ -159,7 +190,7 @@ function SparkleImage() {
 export function PatronSaint() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="grid items-center gap-8 py-12 md:grid-cols-2">
+      <section className="grid items-center gap-8 overflow-x-clip py-12 md:grid-cols-2">
         <div className="mx-auto w-full max-w-2xl md:order-last">
           <SparkleImage />
         </div>

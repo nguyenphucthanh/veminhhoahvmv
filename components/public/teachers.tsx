@@ -18,7 +18,7 @@ const teachers = [
     saintName: "Gioan Baotixita",
     fullName: "Nguyễn Phúc Thanh",
     roles: ["Vẽ minh họa"],
-    photo: "/gioan-baotixita-nguyen-phuc-thanh.jpg",
+    photo: "/gioan-baotixita-nguyen-phuc-thanh.jpeg",
   },
   {
     title: "Cô",
