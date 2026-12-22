@@ -61,10 +61,10 @@ function TeacherCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
-      className="relative grid pt-12"
+      className="relative grid pt-18"
     >
       <Card className="text-center">
-        <CardHeader className="pt-12">
+        <CardHeader className="pt-20">
           <CardTitle className="flex flex-col gap-1">
             <span>{title}</span>
             <span className="italic">{saintName}</span>
@@ -74,7 +74,7 @@ function TeacherCard({
         </CardHeader>
       </Card>
       {/* Outside the Card, which clips overflow */}
-      <Avatar className="absolute top-0 left-1/2 size-24 -translate-x-1/2">
+      <Avatar className="absolute top-0 left-1/2 size-36 -translate-x-1/2">
         <AvatarImage src={photo} alt={`${title} ${saintName} ${fullName}`} />
         <AvatarFallback />
       </Avatar>
@@ -89,7 +89,11 @@ export function Teachers() {
         <h2 className="text-center text-3xl font-semibold">Ban giảng viên</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {teachers.map((teacher, index) => (
-            <TeacherCard key={teacher.fullName} {...teacher} delay={index * 0.15} />
+            <TeacherCard
+              key={teacher.fullName}
+              {...teacher}
+              delay={index * 0.15}
+            />
           ))}
         </div>
       </section>
