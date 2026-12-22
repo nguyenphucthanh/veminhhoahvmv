@@ -16,6 +16,13 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
+// Zigzag rows 8 units apart; a 16-wide stroke covers the gaps between them.
+const SCRATCH_PATH =
+  "M " +
+  Array.from({ length: 15 }, (_, i) => `${i % 2 ? 110 : -10} ${i * 8}`).join(
+    " L ",
+  );
+
 export function Hero() {
   return (
     <MotionConfig reducedMotion="user">
@@ -72,6 +79,34 @@ export function Hero() {
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-contain"
               />
+              {/* Cover layer; a thick zigzag stroke in the mask "scratches" it away */}
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden
+                className="absolute inset-0 size-full"
+              >
+                <mask id="hero-scratch">
+                  <rect width="100" height="100" fill="white" />
+                  <motion.path
+                    d={SCRATCH_PATH}
+                    fill="none"
+                    stroke="black"
+                    strokeWidth="16"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 2.5, delay: 1, ease: "easeInOut" }}
+                  />
+                </mask>
+                <rect
+                  width="100"
+                  height="100"
+                  mask="url(#hero-scratch)"
+                  className="fill-background"
+                />
+              </svg>
             </motion.div>
           </motion.div>
         </div>

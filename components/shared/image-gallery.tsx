@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
 import { ImageLightbox } from "@/components/shared/image-lightbox";
@@ -24,10 +25,22 @@ export function ImageGallery({ images }: { images: GalleryImage[] }) {
   const [index, setIndex] = useState(-1);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ul className="grid auto-rows-32 grid-flow-dense grid-cols-2 gap-2 md:auto-rows-48 md:grid-cols-4 md:gap-4">
         {images.map((image, i) => (
-          <li key={image.src} className={cn("grid", tileSpans[i % 16])}>
+          <motion.li
+            key={image.src}
+            // Even tiles flip horizontally, odd tiles vertically
+            initial={{
+              opacity: 0,
+              [i % 2 ? "rotateX" : "rotateY"]: 90,
+              transformPerspective: 800,
+            }}
+            whileInView={{ opacity: 1, rotateX: 0, rotateY: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, delay: (i % 4) * 0.1, ease: "linear" }}
+            className={cn("grid", tileSpans[i % 16])}
+          >
             <button
               type="button"
               onClick={() => setIndex(i)}
@@ -42,7 +55,7 @@ export function ImageGallery({ images }: { images: GalleryImage[] }) {
                 className="object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
               />
             </button>
-          </li>
+          </motion.li>
         ))}
       </ul>
       <ImageLightbox
@@ -50,6 +63,6 @@ export function ImageGallery({ images }: { images: GalleryImage[] }) {
         index={index}
         onClose={() => setIndex(-1)}
       />
-    </>
+    </MotionConfig>
   );
 }
