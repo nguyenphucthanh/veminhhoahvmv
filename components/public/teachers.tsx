@@ -1,41 +1,37 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import Image from "next/image";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 const teachers = [
   {
     title: "Cô",
     saintName: "Têrêsa",
     fullName: "Tô Phương Thảo",
-    role: "Thư pháp Công giáo, Chủ nhiệm tổ Nghệ Thuật",
+    roles: ["Thư pháp Công giáo", "Chủ nhiệm tổ Nghệ Thuật"],
     photo: "/teresa-to-phuong-thao.jpg",
   },
   {
     title: "Thầy",
     saintName: "Gioan Baotixita",
     fullName: "Nguyễn Phúc Thanh",
-    role: "Vẽ minh họa",
+    roles: ["Vẽ minh họa"],
     photo: "/gioan-baotixita-nguyen-phuc-thanh.jpg",
   },
   {
     title: "Cô",
     saintName: "Maria",
     fullName: "Nguyễn Thị Thanh Thủy",
-    role: "Thiết kế",
+    roles: ["Thiết kế"],
     photo: "/maria-nguyen-thi-thanh-thuy.jpg",
   },
   {
     title: "Thầy",
     saintName: "Pascal",
     fullName: "Nguyễn Khánh Toàn",
-    role: "Dựng phim",
+    roles: ["Dựng phim"],
     photo: "/pascal-nguyen-khanh-toan.jpg",
   },
 ];
@@ -44,40 +40,54 @@ function TeacherCard({
   title,
   saintName,
   fullName,
-  role,
+  roles,
   photo,
   delay = 0,
-}: {
-  title: string;
-  saintName: string;
-  fullName: string;
-  role: string;
-  photo: string;
-  delay?: number;
-}) {
+}: (typeof teachers)[number] & { delay?: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
-      className="relative grid pt-18"
+      className="grid"
     >
-      <Card className="text-center">
-        <CardHeader className="pt-20">
-          <CardTitle className="flex flex-col gap-1">
-            <span>{title}</span>
-            <span className="italic">{saintName}</span>
-            <span className="font-bold">{fullName}</span>
-          </CardTitle>
-          <CardDescription>{role}</CardDescription>
-        </CardHeader>
+      <Card>
+        <Image
+          src={photo}
+          alt={`${title} ${saintName} ${fullName}`}
+          width={600}
+          height={600}
+          className="aspect-square w-full object-cover"
+        />
+        {/* ponytail: data-slot="card-footer" makes Card drop its bottom padding so the panel sits flush */}
+        <div
+          data-slot="card-footer"
+          className="relative flex flex-1 flex-col gap-4 bg-primary p-6 pt-2 text-primary-foreground -mt-1"
+        >
+          {/* Wave spans the Card gap (bottom third) and dips into the photo's lower-left (top two thirds) */}
+          <svg
+            viewBox="0 0 100 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-full block h-12 w-full translate-y-px fill-primary"
+          >
+            <path d="M0 0H52C64 0 66 8 80 8H100V12H0Z" />
+          </svg>
+          <div className="flex flex-col gap-1">
+            <p className="text-base">
+              {title} <span className="italic">{saintName}</span>
+            </p>
+            <h3 className="text-xl leading-tight font-semibold">{fullName}</h3>
+          </div>
+          <Separator className="bg-primary-foreground/20" />
+          <ul className="flex flex-col gap-1 text-base">
+            {roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
+        </div>
       </Card>
-      {/* Outside the Card, which clips overflow */}
-      <Avatar className="absolute top-0 left-1/2 size-36 -translate-x-1/2">
-        <AvatarImage src={photo} alt={`${title} ${saintName} ${fullName}`} />
-        <AvatarFallback />
-      </Avatar>
     </motion.div>
   );
 }
