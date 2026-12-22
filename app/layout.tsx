@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import { Momo_Trust_Display, Geist, Geist_Mono } from "next/font/google";
+import { Nunito, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import { viVN } from "@clerk/localizations";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin", "vietnamese"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin", "vietnamese"],
-});
-
-const momoTrustDisplay = Momo_Trust_Display({
-  variable: "--font-momo-trust-display",
-  weight: "400",
   subsets: ["latin", "vietnamese"],
 });
 
@@ -40,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${geistSans.variable} ${geistMono.variable} ${momoTrustDisplay.variable}`}
+      className={`${nunito.variable} ${geistMono.variable}`}
     >
       <body className="antialiased">
         <ClerkProvider dynamic localization={viVN} afterSignOutUrl="/">
