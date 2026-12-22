@@ -97,6 +97,7 @@ export function Hero() {
                 preload
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-contain"
+                fetchPriority="high"
               />
             ) : (
               <HeroDrawing />
