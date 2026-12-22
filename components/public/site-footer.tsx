@@ -67,9 +67,7 @@ export function SiteFooter() {
             <p>{location.address}</p>
           </div>
           <div className="flex flex-col gap-1">
-            <p className="text-foreground">
-              {zalo.label}
-            </p>
+            <p className="text-foreground">{zalo.label}</p>
             <a
               href={zalo.url}
               target="_blank"

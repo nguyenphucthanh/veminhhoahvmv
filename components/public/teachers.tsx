@@ -58,22 +58,13 @@ function TeacherCard({
           alt={`${title} ${saintName} ${fullName}`}
           width={600}
           height={600}
-          className="aspect-square w-full object-cover"
+          className="aspect-square w-full object-cover z-0"
         />
-        {/* ponytail: data-slot="card-footer" makes Card drop its bottom padding so the panel sits flush */}
+        {/* ponytail: data-slot="card-footer" makes Card drop its bottom padding so the panel sits flush; art stretched to fit, pt-12 keeps text on the dark part */}
         <div
           data-slot="card-footer"
-          className="relative flex flex-1 flex-col gap-4 bg-primary p-6 pt-2 text-primary-foreground -mt-1"
+          className="flex flex-1 flex-col gap-4 bg-[url(/card-name-bg.webp)] bg-size-[100%_100%] p-6 pt-12 text-primary-foreground aspect-square -mt-[30%] z-2 pt-[30%]"
         >
-          {/* Wave spans the Card gap (bottom third) and dips into the photo's lower-left (top two thirds) */}
-          <svg
-            viewBox="0 0 100 12"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-full block h-12 w-full translate-y-px fill-primary"
-          >
-            <path d="M0 0H52C64 0 66 8 80 8H100V12H0Z" />
-          </svg>
           <div className="flex flex-col gap-1">
             <p className="text-base">
               {title} <span className="italic">{saintName}</span>

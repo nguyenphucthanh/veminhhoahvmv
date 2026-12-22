@@ -8,7 +8,9 @@ import {
 export function PlaceholderPage({ title }: { title: string }) {
   return (
     <>
-      <h1 className="text-2xl md:text-4xl text-center font-semibold">{title}</h1>
+      <h1 className="text-2xl md:text-4xl text-center font-semibold">
+        {title}
+      </h1>
       <Empty>
         <EmptyHeader>
           <EmptyTitle>Nội dung đang được cập nhật</EmptyTitle>

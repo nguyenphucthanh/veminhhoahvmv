@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { WatercolorBloom } from "./watercolor-bloom";
 import {
   MotionConfig,
   animate,
@@ -190,47 +191,56 @@ function SparkleImage() {
 export function PatronSaint() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="grid items-center gap-8 overflow-x-clip py-12 md:grid-cols-2">
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 md:order-last">
-          <SparkleImage />
-          <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-            <li>
-              Tên tác phẩm: Thánh Luca vẽ Đức Trinh Nữ (tên gốc tiếng Ý: San
-              Luca ritrae la Vergine, tiếng Anh: St. Luke Painting the Virgin).
-            </li>
-            <li>Tác giả: Giorgio Vasari.</li>
-            <li>Thời gian sáng tác: khoảng năm 1565–1570.</li>
-          </ul>
-        </div>
+      <div className="relative">
+        <WatercolorBloom
+          src="/art-01.webp"
+          origin="0% 60%"
+          objectClass="object-left"
+          className="top-0 left-[calc(50%-50vw)] w-[70vw] -translate-x-1/4 -translate-y-1/2"
+        />
+        <section className="grid items-center gap-8 overflow-x-clip py-12 md:grid-cols-2">
+          <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 md:order-last">
+            <SparkleImage />
+            <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+              <li>
+                Tên tác phẩm: Thánh Luca vẽ Đức Trinh Nữ (tên gốc tiếng Ý: San
+                Luca ritrae la Vergine, tiếng Anh: St. Luke Painting the
+                Virgin).
+              </li>
+              <li>Tác giả: Giorgio Vasari.</li>
+              <li>Thời gian sáng tác: khoảng năm 1565–1570.</li>
+            </ul>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="mx-auto flex max-w-2xl flex-col gap-4 text-base"
-        >
-          <h2 className="flex flex-col gap-1">
-            <span className="text-base text-muted-foreground">
-              Bổn mạng lớp nghệ thuật
-            </span>
-            <span className="text-xl font-semibold">Thánh Luca</span>
-          </h2>
-          <p>
-            Thánh Luca là tác giả sách Tin Mừng thứ ba và sách Công vụ Tông đồ.
-            Thánh Phaolô gọi ngài là “người thầy thuốc yêu quý” (Cl 4,14).
-          </p>
-          <p>
-            Theo truyền thống của Hội Thánh, ngài cũng là người đầu tiên vẽ chân
-            dung Đức Mẹ. Tin Mừng của ngài kể nhiều nhất về Mẹ: Truyền Tin, Thăm
-            Viếng, Giáng Sinh, như một bức họa bằng lời.
-          </p>
-          <p>
-            Vì thế, các họa sĩ nhận ngài làm bổn mạng. Hội Thánh mừng lễ ngài
-            vào ngày 18 tháng 10.
-          </p>
-        </motion.div>
-      </section>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="mx-auto flex max-w-2xl flex-col gap-4 text-base"
+          >
+            <h2 className="flex flex-col gap-1">
+              <span className="text-base text-muted-foreground">
+                Bổn mạng lớp nghệ thuật
+              </span>
+              <span className="text-xl font-semibold">Thánh Luca</span>
+            </h2>
+            <p>
+              Thánh Luca là tác giả sách Tin Mừng thứ ba và sách Công vụ Tông
+              đồ. Thánh Phaolô gọi ngài là “người thầy thuốc yêu quý” (Cl 4,14).
+            </p>
+            <p>
+              Theo truyền thống của Hội Thánh, ngài cũng là người đầu tiên vẽ
+              chân dung Đức Mẹ. Tin Mừng của ngài kể nhiều nhất về Mẹ: Truyền
+              Tin, Thăm Viếng, Giáng Sinh, như một bức họa bằng lời.
+            </p>
+            <p>
+              Vì thế, các họa sĩ nhận ngài làm bổn mạng. Hội Thánh mừng lễ ngài
+              vào ngày 18 tháng 10.
+            </p>
+          </motion.div>
+        </section>
+      </div>
     </MotionConfig>
   );
 }
