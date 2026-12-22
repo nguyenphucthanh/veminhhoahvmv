@@ -7,7 +7,10 @@ export default function PublicLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div data-site="public" className="flex min-h-dvh flex-col">
+    <div
+      data-site="public"
+      className="flex min-h-dvh flex-col bg-[url(/page-bg.jpeg)] bg-size-[30%] bg-repeat"
+    >
       <SiteHeader />
       {/* ponytail: grass art is ~60% of image height (width/3), so pb-[20vw] keeps content above it */}
       <div className="flex flex-1 flex-col bg-[url(/bottom-bg.png)] bg-contain bg-bottom bg-no-repeat">

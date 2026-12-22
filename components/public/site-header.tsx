@@ -21,12 +21,17 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
+const linkClass =
+  "text-lg data-active:bg-transparent data-active:text-primary data-active:hover:bg-transparent data-active:focus:bg-transparent hover:text-primary hover:bg-transparent";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const isActive = (url: string) =>
+    pathname === url || pathname.startsWith(`${url}/`);
 
   return (
-    <header className="border-b">
+    <header className="">
       <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-4 px-4 py-4 md:px-6">
         <Link
           href="/"
@@ -41,7 +46,8 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <NavigationMenuItem key={item.url}>
                 <NavigationMenuLink
-                  active={pathname === item.url}
+                  active={isActive(item.url)}
+                  className={linkClass}
                   render={<Link href={item.url} />}
                 >
                   {item.title}
@@ -69,7 +75,8 @@ export function SiteHeader() {
                 {navItems.map((item) => (
                   <NavigationMenuItem key={item.url}>
                     <NavigationMenuLink
-                      active={pathname === item.url}
+                      active={isActive(item.url)}
+                      className={linkClass}
                       render={<Link href={item.url} />}
                       onClick={() => setOpen(false)}
                     >
