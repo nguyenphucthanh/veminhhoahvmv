@@ -34,7 +34,7 @@ const courses = [
       "Tìm hiểu về sắc độ",
       "Tìm hiểu về màu cơ bản",
     ],
-    image: "/class-activities/class-activities-10.jpeg",
+    image: "/class-activities/class-activities-10.webp",
     alt: "Học viên phác thảo bằng bút chì",
   },
   {
@@ -50,29 +50,29 @@ const courses = [
       "Tìm hiểu về ánh sáng và màu sắc",
       "Các công thức phối màu phổ biến",
     ],
-    image: "/class-activities/class-activities-15.jpeg",
+    image: "/class-activities/class-activities-15.webp",
     alt: "Học viên hoàn thiện tranh minh họa Kinh Thánh bằng màu nước",
   },
 ];
 
 const sketches = [
   {
-    src: "/chibi-head-angles-1.jpeg",
+    src: "/chibi-head-angles-1.webp",
     height: 1199,
     alt: "Phác thảo đầu nhân vật chibi ở nhiều góc quay",
   },
   {
-    src: "/chibi-head-angles-2.jpeg",
+    src: "/chibi-head-angles-2.webp",
     height: 1600,
     alt: "Khối cầu đầu chibi với các góc nhìn ngước lên và cúi xuống",
   },
   {
-    src: "/chibi-ratio-1.jpeg",
+    src: "/chibi-ratio-1.webp",
     height: 1112,
     alt: "So sánh tỉ lệ nhân vật chibi 2, 3 và 4 đầu, nhìn chính diện",
   },
   {
-    src: "/chibi-ratio-2.jpeg",
+    src: "/chibi-ratio-2.webp",
     height: 1112,
     alt: "So sánh tỉ lệ nhân vật chibi 2, 3 và 4 đầu, nhìn nghiêng",
   },
@@ -96,7 +96,7 @@ export default function AboutPage() {
           </p>
         </div>
         <Image
-          src="/banner-02.png"
+          src="/banner-02.webp"
           width={1280}
           height={1280}
           alt="Hình minh họa nhân vật cầm cây bút chì lớn và vẫy tay chào"
@@ -108,7 +108,7 @@ export default function AboutPage() {
 
       <section className="grid items-center gap-8 md:grid-cols-2">
         <Image
-          src="/class-activities/class-activities-12.jpeg"
+          src="/class-activities/class-activities-12.webp"
           width={1280}
           height={720}
           alt="Các học viên cùng vẽ trong lớp"

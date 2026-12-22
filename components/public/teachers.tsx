@@ -11,28 +11,28 @@ const teachers = [
     saintName: "Têrêsa",
     fullName: "Tô Phương Thảo",
     roles: ["Thư pháp Công giáo", "Chủ nhiệm tổ Nghệ Thuật"],
-    photo: "/teresa-to-phuong-thao.jpg",
+    photo: "/teresa-to-phuong-thao.webp",
   },
   {
     title: "Thầy",
     saintName: "Gioan Baotixita",
     fullName: "Nguyễn Phúc Thanh",
     roles: ["Vẽ minh họa"],
-    photo: "/gioan-baotixita-nguyen-phuc-thanh.jpeg",
+    photo: "/gioan-baotixita-nguyen-phuc-thanh.webp",
   },
   {
     title: "Cô",
     saintName: "Maria",
     fullName: "Nguyễn Thị Thanh Thủy",
     roles: ["Thiết kế"],
-    photo: "/maria-nguyen-thi-thanh-thuy.jpg",
+    photo: "/maria-nguyen-thi-thanh-thuy.webp",
   },
   {
     title: "Thầy",
     saintName: "Pascal",
     fullName: "Nguyễn Khánh Toàn",
     roles: ["Dựng phim"],
-    photo: "/pascal-nguyen-khanh-toan.jpg",
+    photo: "/pascal-nguyen-khanh-toan.webp",
   },
 ];
 

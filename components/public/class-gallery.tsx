@@ -1,7 +1,7 @@
 import { ImageGallery } from "@/components/shared/image-gallery";
 
 const images = Array.from({ length: 16 }, (_, i) => ({
-  src: `/class-activities/class-activities-${String(i + 1).padStart(2, "0")}.jpeg`,
+  src: `/class-activities/class-activities-${String(i + 1).padStart(2, "0")}.webp`,
   alt: `Hình ảnh lớp vẽ minh họa ${i + 1}`,
   width: 1280,
   height: 720,

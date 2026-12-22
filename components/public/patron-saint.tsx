@@ -11,7 +11,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-const SRC = "/saint-luke.jpg";
+const SRC = "/saint-luke.webp";
 const IMAGE_W = 1000;
 const IMAGE_H = 1088;
 const SPARKS = 700;

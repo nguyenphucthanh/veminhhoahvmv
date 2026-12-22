@@ -91,7 +91,7 @@ export function Hero() {
           >
             {reduceMotion ? (
               <Image
-                src="/banner-02.png"
+                src="/banner-02.webp"
                 alt={HERO_ALT}
                 fill
                 preload

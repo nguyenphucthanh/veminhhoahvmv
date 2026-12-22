@@ -27,7 +27,7 @@ export function GoodShepherd() {
             className="w-full max-w-md"
           >
             <Image
-              src="/banner-01.png"
+              src="/banner-01.webp"
               width={640}
               height={640}
               alt="Chúa Giêsu Mục Tử nhân lành ẵm chiên con giữa đàn chiên"

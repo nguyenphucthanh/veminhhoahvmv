@@ -1,11 +1,11 @@
 // Traces the hero illustration's line art into SVG paths for the drawing animation.
-// Run after changing public/banner-02.png: node scripts/trace-hero.mjs
+// Run after changing public/banner-02.webp: node scripts/trace-hero.mjs
 import { writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import sharp from "sharp";
 import potrace from "potrace";
 
-const SRC = "public/banner-02.png";
+const SRC = "public/banner-02.webp";
 const OUT = "components/public/hero-lineart.json";
 // Calibration knobs: higher THRESHOLD keeps only darker lines; TURD_SIZE drops specks.
 const THRESHOLD = 18;
