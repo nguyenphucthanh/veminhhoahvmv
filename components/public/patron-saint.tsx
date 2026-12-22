@@ -191,8 +191,16 @@ export function PatronSaint() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="grid items-center gap-8 overflow-x-clip py-12 md:grid-cols-2">
-        <div className="mx-auto w-full max-w-2xl md:order-last">
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 md:order-last">
           <SparkleImage />
+          <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+            <li>
+              Tên tác phẩm: Thánh Luca vẽ Đức Trinh Nữ (tên gốc tiếng Ý: San
+              Luca ritrae la Vergine, tiếng Anh: St. Luke Painting the Virgin).
+            </li>
+            <li>Tác giả: Giorgio Vasari.</li>
+            <li>Thời gian sáng tác: khoảng năm 1565–1570.</li>
+          </ul>
         </div>
 
         <motion.div
