@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   description: "Với một cây bút chì, bạn đã có thể bắt đầu vẽ",
   icons: {
-    icon: "/convex.svg",
+    icon: "/icon.png",
   },
 };
 
@@ -38,7 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${geistSans.variable} ${geistMono.variable} ${momoTrustDisplay.variable}`}>
+    <html
+      lang="vi"
+      className={`${geistSans.variable} ${geistMono.variable} ${momoTrustDisplay.variable}`}
+    >
       <body className="antialiased">
         <ClerkProvider dynamic localization={viVN} afterSignOutUrl="/">
           <ConvexClientProvider>{children}</ConvexClientProvider>
