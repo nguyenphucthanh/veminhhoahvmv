@@ -23,8 +23,8 @@ const momoTrustDisplay = Momo_Trust_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Lớp Minh Họa HVMV",
-    template: "%s | Lớp Minh Họa HVMV",
+    default: "Lớp Vẽ Minh Họa HVMV",
+    template: "%s | Lớp Vẽ Minh Họa HVMV",
   },
   description: "Với một cây bút chì, bạn đã có thể bắt đầu vẽ",
   icons: {
