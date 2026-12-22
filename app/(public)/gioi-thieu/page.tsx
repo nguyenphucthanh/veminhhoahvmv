@@ -55,6 +55,29 @@ const courses = [
   },
 ];
 
+const sketches = [
+  {
+    src: "/chibi-head-angles-1.jpeg",
+    height: 1199,
+    alt: "Phác thảo đầu nhân vật chibi ở nhiều góc quay",
+  },
+  {
+    src: "/chibi-head-angles-2.jpeg",
+    height: 1600,
+    alt: "Khối cầu đầu chibi với các góc nhìn ngước lên và cúi xuống",
+  },
+  {
+    src: "/chibi-ratio-1.jpeg",
+    height: 1112,
+    alt: "So sánh tỉ lệ nhân vật chibi 2, 3 và 4 đầu, nhìn chính diện",
+  },
+  {
+    src: "/chibi-ratio-2.jpeg",
+    height: 1112,
+    alt: "So sánh tỉ lệ nhân vật chibi 2, 3 và 4 đầu, nhìn nghiêng",
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="flex flex-col gap-12">
@@ -147,15 +170,21 @@ export default function AboutPage() {
         </ol>
       </section>
 
+      <div className="grid gap-4 md:grid-cols-2">
+        {sketches.map((sketch) => (
+          <Image
+            key={sketch.src}
+            src={sketch.src}
+            width={1600}
+            height={sketch.height}
+            alt={sketch.alt}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="aspect-4/3 w-full rounded-lg object-contain"
+          />
+        ))}
+      </div>
+
       <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-        <Image
-          src="/banner-01.png"
-          width={640}
-          height={640}
-          alt="Chúa Giêsu Mục Tử nhân lành ẵm chiên con giữa đàn chiên"
-          sizes="(min-width: 384px) 384px, 100vw"
-          className="h-auto w-full max-w-sm"
-        />
         <h2 className="text-xl font-semibold text-balance">
           Bạn không cần phải vẽ đẹp mới đến lớp
         </h2>
