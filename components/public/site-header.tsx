@@ -31,8 +31,8 @@ export function SiteHeader() {
     pathname === url || pathname.startsWith(`${url}/`);
 
   return (
-    <header className="">
-      <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-4 px-4 py-4 md:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[url(/top-nav-bg.webp)] min-h-20 bg-repeat-x">
+      <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-4 px-4 pt-3 pb-5 md:px-6">
         <Link
           href="/"
           className="flex items-center gap-2 text-base font-semibold"

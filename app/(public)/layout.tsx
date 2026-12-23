@@ -9,7 +9,7 @@ export default function PublicLayout({
   return (
     <div
       data-site="public"
-      className="flex min-h-dvh flex-col bg-[url(/page-bg.webp)] bg-size-[30%] bg-repeat"
+      className="flex min-h-dvh flex-col pt-20 bg-[url(/page-bg.webp)] bg-size-[30%] bg-repeat"
     >
       <SiteHeader />
       {/* ponytail: grass art is ~60% of image height (width/3), so pb-[20vw] keeps content above it */}

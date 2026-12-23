@@ -10,13 +10,15 @@ export function SiteFooter() {
     <footer className="dark bg-background text-foreground">
       <div className="mx-auto grid w-full max-w-360 gap-8 px-4 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div className="flex flex-col gap-1">
-          <Image
-            src="/icon.png"
-            alt=""
-            width={64}
-            height={64}
-            className="rounded-md"
-          />
+          <div className="aspect-square p-4 size-20 bg-white rounded-full flex items-center justify-center">
+            <Image
+              src="/icon.png"
+              alt=""
+              width={64}
+              height={64}
+              className="rounded-md"
+            />
+          </div>
           <Link href="/" className="self-start text-xl font-semibold">
             {siteName}
           </Link>
