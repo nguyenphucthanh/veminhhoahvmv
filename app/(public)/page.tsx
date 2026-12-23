@@ -20,7 +20,7 @@ export default function HomePage() {
         src="/art-0.webp"
         origin="100% 0%"
         objectClass="object-right-top"
-        className="-top-12 right-[calc(50%-50vw)] w-[45vw]"
+        className="-top-20 right-[calc(50%-50vw)] w-[45vw]"
       />
       <Hero />
       <PatronSaint />

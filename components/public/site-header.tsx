@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/sheet";
 
 const linkClass =
-  "text-lg data-active:bg-transparent data-active:text-primary data-active:hover:bg-transparent data-active:focus:bg-transparent hover:text-primary hover:bg-transparent";
+  "text-lg data-active:bg-transparent data-active:text-primary dark:data-active:text-yellow-500 data-active:hover:bg-transparent data-active:focus:bg-transparent hover:text-primary dark:hover:text-yellow-500 hover:bg-transparent";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -31,7 +31,7 @@ export function SiteHeader() {
     pathname === url || pathname.startsWith(`${url}/`);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[url(/top-nav-bg.webp)] min-h-20 bg-repeat-x">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[url(/top-nav-bg.webp)] dark:bg-[url(/top-nav-bg-dark.webp)] min-h-20 bg-repeat-x">
       <div className="mx-auto flex w-full max-w-360 items-center justify-between gap-4 px-4 pt-3 pb-5 md:px-6">
         <Link
           href="/"

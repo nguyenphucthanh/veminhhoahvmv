@@ -131,7 +131,9 @@
     [role="button"],
     label[for],
     summary {
-      cursor: url("/cursors/pointer.png") 0 0, pointer;
+      cursor:
+        url("/cursors/pointer.png") 0 0,
+        pointer;
     }
     /* cursor inherits: give typing fields their I-beam back */
     input:not([type="checkbox"], [type="radio"], [type="range"]),

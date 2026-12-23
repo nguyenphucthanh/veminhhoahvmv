@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 export function SiteFooter() {
   return (
     // `dark` switches the color tokens to their dark values for this subtree.
-    <footer className="dark bg-background text-foreground">
+    <footer className="dark bg-emerald-950 text-foreground">
       <div className="mx-auto grid w-full max-w-360 gap-8 px-4 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div className="flex flex-col gap-1">
           <div className="aspect-square p-4 size-20 bg-white rounded-full flex items-center justify-center">

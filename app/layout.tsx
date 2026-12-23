@@ -4,6 +4,7 @@ import "./globals.css";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import { viVN } from "@clerk/localizations";
+import { ThemeProvider } from "next-themes";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -35,11 +36,14 @@ export default function RootLayout({
     <html
       lang="vi"
       className={`${nunito.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
     >
       <body className="antialiased">
-        <ClerkProvider dynamic localization={viVN} afterSignOutUrl="/">
-          <ConvexClientProvider>{children}</ConvexClientProvider>
-        </ClerkProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <ClerkProvider dynamic localization={viVN} afterSignOutUrl="/">
+            <ConvexClientProvider>{children}</ConvexClientProvider>
+          </ClerkProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
