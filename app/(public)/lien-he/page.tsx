@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Liên hệ" };
 
@@ -20,63 +21,79 @@ const mapUrl =
 export default function ContactPage() {
   return (
     <>
-      <h1 className="text-2xl md:text-4xl text-center font-semibold">Liên hệ</h1>
-      <div className="grid items-start gap-4 lg:grid-cols-3">
-        <div className="flex flex-col gap-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>{location.name}</CardTitle>
-              <CardDescription>{location.address}</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>{zalo.label}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <a
-                href={zalo.url}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(buttonVariants({ variant: "outline" }))}
-              >
-                {zalo.phone}
-              </a>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Liên kết</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-2">
-              {links.map((link) => (
+      {/* Breaks out of <main>'s max width; the layout clips the scrollbar overflow.
+          Only the canvas is masked, so the view bar stays readable. Camera is
+          locked so the canvas does not capture page scrolling. */}
+      <div className="mx-[calc(50%-50vw)] -mt-20 -mb-30 h-[50dvh]">
+        <Image
+          src="/nha-nguyen-co.webp"
+          alt="Nhà Nguyện Cổ"
+          width={2560}
+          height={1707}
+          className="mask-b-from-70% mask-b-to-100% w-full h-full object-center object-cover opacity-50 filter:saturate(1.5)"
+        />
+      </div>
+      <div className="z-1 gap-4 flex flex-col">
+        <h1 className="text-2xl md:text-4xl text-center font-semibold">
+          Liên hệ
+        </h1>
+        <div className="grid items-start gap-4 lg:grid-cols-3">
+          <div className="flex flex-col gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>{location.name}</CardTitle>
+                <CardDescription>{location.address}</CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>{zalo.label}</CardTitle>
+              </CardHeader>
+              <CardContent>
                 <a
-                  key={link.url}
-                  href={link.url}
+                  href={zalo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className={cn(buttonVariants({ variant: link.variant }))}
+                  className={cn(buttonVariants({ variant: "outline" }))}
                 >
-                  {link.title}
-                  <ExternalLink />
+                  {zalo.phone}
                 </a>
-              ))}
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Liên kết</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-2">
+                {links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(buttonVariants({ variant: link.variant }))}
+                  >
+                    {link.title}
+                    <ExternalLink />
+                  </a>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+          <AspectRatio
+            ratio={4 / 3}
+            className="overflow-hidden rounded-xl bg-muted lg:col-span-2"
+          >
+            <iframe
+              src={mapUrl}
+              title={`Bản đồ ${location.name}`}
+              className="absolute inset-0 size-full border-0"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </AspectRatio>
         </div>
-        <AspectRatio
-          ratio={4 / 3}
-          className="overflow-hidden rounded-xl bg-muted lg:col-span-2"
-        >
-          <iframe
-            src={mapUrl}
-            title={`Bản đồ ${location.name}`}
-            className="absolute inset-0 size-full border-0"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </AspectRatio>
       </div>
     </>
   );

@@ -83,7 +83,7 @@ export default function AboutPage() {
     <div className="flex flex-col gap-12">
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-semibold text-balance">
+          <h1 className="text-3xl md:text-4xl font-semibold text-balance">
             Vẽ để kể chuyện,
             <br />
             vẽ để loan báo Tin Mừng
@@ -118,7 +118,7 @@ export default function AboutPage() {
           className="h-auto w-full rounded-lg"
         />
         <div className="flex flex-col gap-4">
-          <h2 className="text-4xl font-semibold text-balance">
+          <h2 className="text-3xl md:text-4xl font-semibold text-balance">
             Hội họa không phải là “đặc quyền” của riêng ai
           </h2>
           <p className="text-base">

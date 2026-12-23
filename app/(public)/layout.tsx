@@ -14,7 +14,7 @@ export default function PublicLayout({
     >
       <SiteHeader />
       {/* ponytail: grass art is ~60% of image height (width/3), so pb-[20vw] keeps content above it */}
-      <div className="relative flex flex-1 flex-col">
+      <div className="relative flex flex-1 flex-col overflow-x-clip">
         <WindyField />
         <main className="relative mx-auto flex w-full max-w-360 flex-1 flex-col gap-8 px-4 pt-12 pb-[20vw] md:px-6">
           {children}
