@@ -83,16 +83,18 @@ export default function AboutPage() {
     <div className="flex flex-col gap-12">
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <h1 className="text-2xl font-semibold text-balance">
-            Vẽ để kể chuyện, vẽ để loan báo Tin Mừng
+          <h1 className="text-4xl font-semibold text-balance">
+            Vẽ để kể chuyện,
+            <br />
+            vẽ để loan báo Tin Mừng
           </h1>
           <p className="text-base">
             Bạn có bao giờ ấp ủ mong muốn tự tay vẽ nên những bức tranh của
             riêng mình, nhưng lại loay hoay mãi vì chưa biết bắt đầu từ đâu?
           </p>
           <p className="text-base">
-            Hay bạn từng ngập ngừng bỏ qua ý định ấy vì nghĩ rằng: “Phải có
-            năng khiếu bẩm sinh thì mới có thể vẽ đẹp được”?
+            Hay bạn từng ngập ngừng bỏ qua ý định ấy vì nghĩ rằng: “Phải có năng
+            khiếu bẩm sinh thì mới có thể vẽ đẹp được”?
           </p>
         </div>
         <Image
@@ -116,7 +118,7 @@ export default function AboutPage() {
           className="h-auto w-full rounded-lg"
         />
         <div className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold text-balance">
+          <h2 className="text-4xl font-semibold text-balance">
             Hội họa không phải là “đặc quyền” của riêng ai
           </h2>
           <p className="text-base">
