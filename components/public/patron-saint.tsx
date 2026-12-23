@@ -223,21 +223,24 @@ export function PatronSaint() {
               <span className="text-base text-muted-foreground">
                 Bổn mạng lớp nghệ thuật
               </span>
-              <span className="text-xl font-semibold">Thánh Luca</span>
+              <span className="text-4xl font-semibold">Thánh Luca</span>
             </h2>
-            <p>
-              Thánh Luca là tác giả sách Tin Mừng thứ ba và sách Công vụ Tông
-              đồ. Thánh Phaolô gọi ngài là “người thầy thuốc yêu quý” (Cl 4,14).
-            </p>
-            <p>
-              Theo truyền thống của Hội Thánh, ngài cũng là người đầu tiên vẽ
-              chân dung Đức Mẹ. Tin Mừng của ngài kể nhiều nhất về Mẹ: Truyền
-              Tin, Thăm Viếng, Giáng Sinh, như một bức họa bằng lời.
-            </p>
-            <p>
-              Vì thế, các họa sĩ nhận ngài làm bổn mạng. Hội Thánh mừng lễ ngài
-              vào ngày 18 tháng 10.
-            </p>
+            <div className="flex flex-col gap-4 pl-4 border-l border-border">
+              <p>
+                Thánh Luca là tác giả sách Tin Mừng thứ ba và sách Công vụ Tông
+                đồ. Thánh Phaolô gọi ngài là “người thầy thuốc yêu quý” (Cl
+                4,14).
+              </p>
+              <p>
+                Theo truyền thống của Hội Thánh, ngài cũng là người đầu tiên vẽ
+                chân dung Đức Mẹ. Tin Mừng của ngài kể nhiều nhất về Mẹ: Truyền
+                Tin, Thăm Viếng, Giáng Sinh, như một bức họa bằng lời.
+              </p>
+              <p>
+                Vì thế, các họa sĩ nhận ngài làm bổn mạng. Hội Thánh mừng lễ
+                ngài vào ngày 18 tháng 10.
+              </p>
+            </div>
           </motion.div>
         </section>
       </div>
